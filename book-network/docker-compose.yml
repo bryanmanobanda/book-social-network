@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: book_network_postgres
+    environment:
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+      PGDATA: /var/lib/postgresql/data/
+      POSTGRES_DB: book_social_network
+    volumes:
+      - postgres:/data/postgres
+    ports:
+      - "5432:5432"
+    networks:
+    - springboot-book-network
+    restart: unless-stopped
+  mail-dev:
+      image: maildev/maildev
+      container_name: book_network_maildev
+      ports:
+        - "1080:1080"
+        - "1025:1025"
+
+networks:
+  springboot-book-network:
+    driver: bridge
+
+volumes:
+  postgres:
+    driver: local
